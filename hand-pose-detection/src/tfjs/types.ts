@@ -41,6 +41,13 @@ export interface MediaPipeHandsTfjsModelConfig extends
   landmarkModelUrl?: string;
 }
 
+export interface MediaPipeHandsLiteRtjsModelConfig extends
+    MediaPipeHandsModelConfig {
+  runtime: 'litertjs';
+  detectorModelUrl?: string;
+  landmarkModelUrl?: string;
+}
+
 /**
  * Hand estimation parameters for MediaPipeHands TFJS runtime.
  */

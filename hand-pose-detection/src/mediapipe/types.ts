@@ -23,7 +23,7 @@ export type MediaPipeHandsModelType = 'lite'|'full';
  * Common MediaPipeHands model config.
  */
 export interface MediaPipeHandsModelConfig extends ModelConfig {
-  runtime: 'mediapipe'|'tfjs';
+  runtime: 'mediapipe'|'tfjs'|'litertjs';
   modelType?: MediaPipeHandsModelType;
 }
 

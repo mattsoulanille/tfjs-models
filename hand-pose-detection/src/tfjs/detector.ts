@@ -17,7 +17,9 @@
 
 import * as tfconv from '@tensorflow/tfjs-converter';
 import * as tf from '@tensorflow/tfjs-core';
+import * as litert from '@litertjs/web';
 
+import {GraphModelWrapper} from '@litertjs/tfjs-interop';
 import {MEDIAPIPE_KEYPOINTS} from '../constants';
 import {HandDetector} from '../hand_detector';
 import {calculateAssociationNormRect} from '../shared/calculators/association_norm_rect';
@@ -43,7 +45,7 @@ import {Hand, HandDetectorInput} from '../types';
 import {handLandmarksToRect} from './calculators/hand_landmarks_to_rect';
 import * as constants from './constants';
 import {validateEstimationConfig, validateModelConfig} from './detector_utils';
-import {MediaPipeHandsTfjsEstimationConfig, MediaPipeHandsTfjsModelConfig} from './types';
+import {MediaPipeHandsLiteRtjsModelConfig, MediaPipeHandsTfjsEstimationConfig, MediaPipeHandsTfjsModelConfig} from './types';
 
 type HandLandmarksResult = {
   landmarks: Keypoint[],
@@ -436,9 +438,14 @@ class MediaPipeHandsTfjsDetector implements HandDetector {
  * parameters in the documentation of the `MediaPipeHandsTfjsModelConfig`
  * interface.
  */
-export async function load(modelConfig: MediaPipeHandsTfjsModelConfig):
+export async function load(modelConfig: MediaPipeHandsTfjsModelConfig | MediaPipeHandsLiteRtjsModelConfig):
     Promise<HandDetector> {
+  if (modelConfig.runtime === 'litertjs') {
+    return loadWithLiteRt(modelConfig);
+  }
+
   const config = validateModelConfig(modelConfig);
+
 
   const detectorFromTFHub =
       (config.detectorModelUrl.indexOf('https://tfhub.dev') > -1);
@@ -454,4 +461,19 @@ export async function load(modelConfig: MediaPipeHandsTfjsModelConfig):
 
   return new MediaPipeHandsTfjsDetector(
       detectorModel, landmarkModel, config.maxHands);
+}
+
+async function loadWithLiteRt(config: MediaPipeHandsLiteRtjsModelConfig): Promise<HandDetector> {
+  await litert.loadLiteRt('./wasm/');
+
+  const [detectorModel, landmarkModel] = await Promise.all([
+    litert.loadAndCompile(config.detectorModelUrl, {accelerator: 'webgpu'}),
+    litert.loadAndCompile(config.landmarkModelUrl, {accelerator: 'webgpu'}),
+  ]);
+
+  return new MediaPipeHandsTfjsDetector(
+    new GraphModelWrapper(detectorModel) as unknown as tfconv.GraphModel,
+    new GraphModelWrapper(landmarkModel) as unknown as tfconv.GraphModel,
+    config.maxHands
+  );
 }

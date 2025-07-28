@@ -37,7 +37,7 @@ export async function createDetector(
       const config = modelConfig as MediaPipeHandsModelConfig;
       let runtime;
       if (config != null) {
-        if (config.runtime === 'tfjs') {
+        if (config.runtime === 'tfjs' || config.runtime === 'litertjs') {
           return loadMediaPipeHandsTfjsDetector(
               config as MediaPipeHandsTfjsModelConfig);
         }

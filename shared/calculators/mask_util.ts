@@ -37,8 +37,8 @@ export async function toHTMLCanvasElementLossy(
   if (image instanceof tf.Tensor) {
     await tf.browser.toPixels(image, canvas);
   } else {
-    canvas.width = toNumber(image.width);
-    canvas.height = toNumber(image.height);
+    canvas.width = toNumber((image as unknown as {width: number}).width);
+    canvas.height = toNumber((image as unknown as {height: number}).height);
 
     const ctx = canvas.getContext('2d');
     if (image instanceof ImageData) {
@@ -69,8 +69,8 @@ export async function toImageDataLossy(image: CanvasImageSource|
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
 
-    canvas.width = toNumber(image.width);
-    canvas.height = toNumber(image.height);
+    canvas.width = toNumber((image as unknown as {width: number}).width);
+    canvas.height = toNumber((image as unknown as {height: number}).height);
 
     ctx.drawImage(image, 0, 0);
     return ctx.getImageData(0, 0, canvas.width, canvas.height);
@@ -92,7 +92,7 @@ export async function toTensorLossy(image: CanvasImageSource|
       (image instanceof SVGImageElement || image instanceof OffscreenCanvas) ?
       await toHTMLCanvasElementLossy(image) :
       image;
-  return tf.browser.fromPixels(pixelsInput, 4);
+  return tf.browser.fromPixels(pixelsInput as unknown as ImageData, 4);
 }
 
 export function assertMaskValue(maskValue: number) {

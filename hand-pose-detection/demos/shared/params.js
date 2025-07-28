@@ -70,7 +70,7 @@ export const BACKEND_FLAGS_MAP = {
 };
 
 export const MODEL_BACKEND_MAP = {
-  [handdetection.SupportedModels.MediaPipeHands]: ['mediapipe-gpu', 'tfjs-webgl']
+  [handdetection.SupportedModels.MediaPipeHands]: ['mediapipe-gpu', 'tfjs-webgl', 'litertjs-webgpu']
 }
 
 export const TUNABLE_FLAG_NAME_MAP = {

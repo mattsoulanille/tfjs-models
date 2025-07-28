@@ -54,6 +54,12 @@ async function createDetector() {
           modelType: STATE.modelConfig.type,
           maxHands: STATE.modelConfig.maxNumHands
         });
+      } else if (runtime === 'litertjs') {
+        return handdetection.createDetector(STATE.model, {
+          runtime,
+          modelType: STATE.modelConfig.type,
+          maxHands: STATE.modelConfig.maxNumHands
+        });
       }
   }
 }

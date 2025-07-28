@@ -26,8 +26,6 @@ export function validateModelConfig(modelConfig: MediaPipeHandsTfjsModelConfig):
 
   const config: MediaPipeHandsTfjsModelConfig = {...modelConfig};
 
-  config.runtime = 'tfjs';
-
   if (config.maxHands == null) {
     config.maxHands = DEFAULT_MPHANDS_MODEL_CONFIG.maxHands;
   }
