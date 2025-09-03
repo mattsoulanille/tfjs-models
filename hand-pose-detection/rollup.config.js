@@ -66,18 +66,28 @@ const packageName = 'handPoseDetection';
 export default [
   config({
     output:
-        {format: 'umd', name: packageName, file: 'dist/hand-pose-detection.js'}
+    {
+      format: 'umd',
+      name: packageName,
+      file: 'dist/hand-pose-detection.js',
+      sourcemap: true
+    }
   }),
   config({
     plugins: [terser({output: {preamble: PREAMBLE, comments: false}})],
     output: {
       format: 'umd',
       name: packageName,
-      file: 'dist/hand-pose-detection.min.js'
+      file: 'dist/hand-pose-detection.min.js',
+      sourcemap: true
     }
   }),
   config({
     plugins: [terser({output: {preamble: PREAMBLE, comments: false}})],
-    output: {format: 'es', file: 'dist/hand-pose-detection.esm.js'}
+    output: {
+      format: 'es',
+      file: 'dist/hand-pose-detection.esm.js',
+      sourcemap: true
+    }
   })
 ];

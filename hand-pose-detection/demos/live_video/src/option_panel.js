@@ -64,7 +64,7 @@ export async function setupDatGui(urlParams) {
       }
       break;
     default:
-      alert(`${urlParams.get('model')}`);
+      alert(`Unknown model ${urlParams.get('model')}. use 'mediapipe_hands'`);
       break;
   }
 

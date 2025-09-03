@@ -16,6 +16,7 @@
  */
 
 import '@tensorflow/tfjs-backend-webgl';
+import '@tensorflow/tfjs-backend-webgpu';
 import * as mpHands from '@mediapipe/hands';
 
 import * as tfjsWasm from '@tensorflow/tfjs-backend-wasm';
@@ -58,7 +59,10 @@ async function createDetector() {
         return handdetection.createDetector(STATE.model, {
           runtime,
           modelType: STATE.modelConfig.type,
-          maxHands: STATE.modelConfig.maxNumHands
+          maxHands: STATE.modelConfig.maxNumHands,
+          //detectorModelUrl: './models/palm_detection_lite.tflite',
+          //landmarkModelUrl: './models/palm_detection_full.tflite',
+          landmarkModelUrl: './models/hand_landmark_full.tflite',
         });
       }
   }
@@ -88,7 +92,8 @@ async function checkGuiUpdate() {
       detector = await createDetector(STATE.model);
     } catch (error) {
       detector = null;
-      alert(error);
+//      alert(error);
+      throw error;
     }
 
     STATE.isFlagChanged = false;
@@ -143,7 +148,8 @@ async function renderResult() {
     } catch (error) {
       detector.dispose();
       detector = null;
-      alert(error);
+      //alert(error);
+      throw error;
     }
 
     endEstimateHandsStats();

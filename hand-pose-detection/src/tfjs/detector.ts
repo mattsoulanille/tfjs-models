@@ -17,9 +17,9 @@
 
 import * as tfconv from '@tensorflow/tfjs-converter';
 import * as tf from '@tensorflow/tfjs-core';
-import * as litert from '@litertjs/web';
+import * as litert from '@litertjs/core';
+import {runWithTfjsTensors} from '@litertjs/tfjs-interop';
 
-import {GraphModelWrapper} from '@litertjs/tfjs-interop';
 import {MEDIAPIPE_KEYPOINTS} from '../constants';
 import {HandDetector} from '../hand_detector';
 import {calculateAssociationNormRect} from '../shared/calculators/association_norm_rect';
@@ -463,16 +463,37 @@ export async function load(modelConfig: MediaPipeHandsTfjsModelConfig | MediaPip
       detectorModel, landmarkModel, config.maxHands);
 }
 
+class GraphModelWrapper {
+  constructor(private model: litert.CompiledModel) {}
+
+  predict(inputs: tf.Tensor | tf.Tensor[] | Record<string, tf.Tensor>) {
+    return runWithTfjsTensors(this.model, inputs);
+  }
+
+  execute(inputs: tf.Tensor | tf.Tensor[] | Record<string, tf.Tensor>) {
+    return this.predict(inputs);
+  }
+
+  dispose() {
+    this.model.delete();
+  }
+}
+
 async function loadWithLiteRt(config: MediaPipeHandsLiteRtjsModelConfig): Promise<HandDetector> {
   await litert.loadLiteRt('./wasm/');
+  await tf.setBackend('webgpu');
+  const backend = tf.backend() as unknown as {device: GPUDevice};
+  litert.setWebGpuDevice(backend.device);
 
   const [detectorModel, landmarkModel] = await Promise.all([
-    litert.loadAndCompile(config.detectorModelUrl, {accelerator: 'webgpu'}),
+    //litert.loadAndCompile(config.detectorModelUrl, {accelerator: 'webgpu'}),
+    tfconv.loadGraphModel(constants.DEFAULT_MPHANDS_DETECTOR_MODEL_URL_FULL, {fromTFHub: true}),
     litert.loadAndCompile(config.landmarkModelUrl, {accelerator: 'webgpu'}),
   ]);
 
   return new MediaPipeHandsTfjsDetector(
-    new GraphModelWrapper(detectorModel) as unknown as tfconv.GraphModel,
+    //new GraphModelWrapper(detectorModel) as unknown as tfconv.GraphModel,
+    detectorModel,
     new GraphModelWrapper(landmarkModel) as unknown as tfconv.GraphModel,
     config.maxHands
   );

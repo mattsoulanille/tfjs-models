@@ -66,11 +66,13 @@ export const BACKEND_FLAGS_MAP = {
     'WEBGL_FORCE_F16_TEXTURES', 'WEBGL_RENDER_FLOAT32_CAPABLE',
     'WEBGL_FLUSH_THRESHOLD'
   ],
-  ['mediapipe-gpu']: []
+  //  ['mediapipe-gpu']: []
+  ['litertjs-webgpu']: [],
 };
 
 export const MODEL_BACKEND_MAP = {
-  [handdetection.SupportedModels.MediaPipeHands]: ['mediapipe-gpu', 'tfjs-webgl', 'litertjs-webgpu']
+  //[handdetection.SupportedModels.MediaPipeHands]: ['mediapipe-gpu', 'tfjs-webgl', 'litertjs-webgpu']
+  [handdetection.SupportedModels.MediaPipeHands]: ['tfjs-webgl', 'litertjs-webgpu']
 }
 
 export const TUNABLE_FLAG_NAME_MAP = {

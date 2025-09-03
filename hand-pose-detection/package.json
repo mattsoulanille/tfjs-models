@@ -15,11 +15,15 @@
   "peerDependencies": {
     "@mediapipe/hands": "~0.4.0",
     "@tensorflow/tfjs-backend-webgl": "^4.22.0",
+    "@tensorflow/tfjs-backend-webgpu": "^4.22.0",
     "@tensorflow/tfjs-converter": "^4.22.0",
     "@tensorflow/tfjs-core": "^4.22.0"
   },
   "devDependencies": {
     "@babel/polyfill": "^7.10.4",
+    "@litertjs/core": "^0.1.0",
+    "@litertjs/tfjs-interop": "^0.1.0",
+    "@litertjs/wasm-utils": "^0.1.0",
     "@mediapipe/hands": "^0.4.0",
     "@rollup/plugin-commonjs": "^11.0.2",
     "@rollup/plugin-node-resolve": "^7.1.1",
@@ -29,9 +33,6 @@
     "@tensorflow/tfjs-converter": "^4.22.0",
     "@tensorflow/tfjs-core": "^4.22.0",
     "@types/jasmine": "~2.8.8",
-    "@litertjs/web": "file:../../LiteRT_test2/litert/js/packages/web",
-    "@litertjs/wasm-utils": "file:../../LiteRT_test2/litert/js/packages/wasm_utils",
-    "@litertjs/tfjs-interop": "file:../../LiteRT_test2/litert/js/packages/tfjs_interop",
     "babel-core": "~6.26.0",
     "babel-plugin-transform-runtime": "~6.23.0",
     "jasmine": "~3.1.0",
